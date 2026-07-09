@@ -324,35 +324,20 @@ Final Answer
 
 ---
 
-# 📸 Screenshots
+## 📸 Screenshots
 
-## Landing Page
+### Landing Page
 
-(Add Screenshot)
+![Landing Page](screenshots/landing-page.png)
 
----
+### Upload PDF
 
-## Upload PDF
+![Upload PDF](screenshots/upload-page.png)
 
-(Add Screenshot)
+### AI Chat
 
----
+![AI Chat](screenshots/chat.png)
 
-## AI Chat
-
-(Add Screenshot)
-
----
-
-## Multi-PDF Support
-
-(Add Screenshot)
-
----
-
-## Self-Healing Workflow
-
-(Add Screenshot)
 
 ---
 
