@@ -1,0 +1,26 @@
+# Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+
+# ChromaDB
+backend/chroma_db/
+
+# Uploaded PDFs
+backend/uploads/
+
+# Environment Variables
+.env
+
+# Node Modules
+frontend/node_modules/
+
+# Build Files
+frontend/dist/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
