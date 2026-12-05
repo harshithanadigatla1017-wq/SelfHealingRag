@@ -4,17 +4,17 @@ WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
-    HF_HOME=/data/huggingface \
-    DATA_DIR=/data
-
-# CPU-only PyTorch first: the default build pulls ~2 GB of GPU libraries
-# that this app never uses.
-RUN pip install torch --index-url https://download.pytorch.org/whl/cpu
+    DATA_DIR=/data \
+    FASTEMBED_CACHE_PATH=/app/models
 
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY . .
+
+# Download the embedding model while building, so the server starts fast and
+# never has to download it on a fresh host.
+RUN python -c "from fastembed import TextEmbedding; TextEmbedding('sentence-transformers/all-MiniLM-L6-v2')"
 
 # Run as a normal user, not root.
 RUN useradd --create-home appuser && mkdir -p /data && chown -R appuser /data /app
