@@ -1,419 +1,161 @@
-import { useContext } from "react";
-import { AppContext } from "../context/AppContext";
+import {
+  FileText,
+  LogOut,
+  MessageSquare,
+  PanelLeftClose,
+  Plus,
+} from "lucide-react";
 
-function Sidebar() {
-
-  const {
-    uploadedFiles,
-    history,
-    setHistory,
-    selectedFile
-  } = useContext(AppContext);
-
-  const clearHistory = () => {
-    setHistory([]);
-  };
-
+/**
+ * Props
+ *  open, onClose
+ *  chats: [{ id, title }]      activeChatId, onNewChat, onSelectChat(id)
+ *  pdfs:  [{ id, name }]       activePdfId, onSelectPdf(id)
+ *  user: { email }             onLogout()
+ */
+export default function Sidebar({
+  open,
+  onClose,
+  chats,
+  activeChatId,
+  onNewChat,
+  onSelectChat,
+  pdfs,
+  activePdfId,
+  onSelectPdf,
+  user,
+  onLogout,
+}) {
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "100vh",
-        background: "#020617",
-        color: "white",
-        padding: "20px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        boxSizing: "border-box",
-        overflowY: "auto"
-      }}
-    >
-
-      {/* Top Section */}
-
-      <div>
-
-        {/* Logo */}
-
+    <>
+      {/* Mobile backdrop */}
+      {open && (
         <div
-          style={{
-            textAlign: "center",
-            marginBottom: "20px"
-          }}
-        >
-         <div
-  style={{
-    display: "flex",
-    alignItems: "center",
-    gap: "12px",
-    marginBottom: "15px"
-  }}
->
-  <img
-    src="/logo.png"
-    alt="Logo"
-    width="60"
-    height="60"
-  />
-
-  <div>
-    <h2
-      style={{
-        margin: 0
-      }}
-    >
-      Self-Healing RAG
-    </h2>
-
-    <p
-      style={{
-        margin: 0,
-        color: "#94a3b8",
-        fontSize: "13px"
-      }}
-    >
-      AI Document Assistant
-    </p>
-  </div>
-</div>
-
-          <h2
-            style={{
-              marginTop: "10px"
-            }}
-          >
-            📚 Self-Healing RAG
-          </h2>
-
-          <p
-            style={{
-              color: "#94a3b8"
-            }}
-          >
-            AI Powered Document Assistant
-          </p>
-        </div>
-
-        {/* New Chat */}
-
-        <button
-          onClick={clearHistory}
-          style={{
-            width: "100%",
-            padding: "14px",
-            background: "#2563eb",
-            color: "white",
-            border: "none",
-            borderRadius: "10px",
-            cursor: "pointer",
-            fontWeight: "bold",
-            marginBottom: "20px"
-          }}
-        >
-          ➕ New Chat
-        </button>
-
-        {/* Uploaded PDFs */}
-
-        <h3>
-          📄 Uploaded PDFs ({uploadedFiles.length})
-        </h3>
-
-        {
-          uploadedFiles.length === 0 ?
-
-            <p style={{ color: "#94a3b8" }}>
-              No PDF Uploaded
-            </p>
-
-            :
-
-            uploadedFiles.map((file, index) => (
-
-              <div
-                key={index}
-                style={{
-                  background: "#1e293b",
-                  padding: "12px",
-                  borderRadius: "8px",
-                  marginTop: "10px"
-                }}
-              >
-                📄 {file}
-              </div>
-
-            ))
-        }
-
-        {/* Statistics */}
-
-        <div
-          style={{
-            background: "#1e293b",
-            padding: "15px",
-            borderRadius: "10px",
-            marginTop: "25px"
-          }}
-        >
-
-          <h3>📊 Statistics</h3>
-
-          <p>📄 PDFs : {uploadedFiles.length}</p>
-
-          <p>💬 Questions : {history.length}</p>
-
-        </div>
-
-        {/* Current Session */}
-
-        <div
-          style={{
-            background: "#1e293b",
-            padding: "15px",
-            borderRadius: "10px",
-            marginTop: "20px"
-          }}
-        >
-
-          <h3>💡 Current Session</h3>
-
-          <p>Current PDF</p>
-
-          <b>{selectedFile || "None"}</b>
-
-        </div>
-
-        {/* Recent Questions */}
-
-        <h3
-          style={{
-            marginTop: "25px"
-          }}
-        >
-          💬 Recent Questions
-        </h3>
-
-        {
-          history.length === 0 ?
-
-            <p style={{ color: "#94a3b8" }}>
-              No Questions Yet
-            </p>
-
-            :
-
-            history.map((item, index) => (
-
-              <div
-                key={index}
-                style={{
-                  background: "#1e293b",
-                  padding: "10px",
-                  borderRadius: "8px",
-                  marginTop: "10px",
-                  fontSize: "14px",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap"
-                }}
-              >
-
-                💬 {item}
-
-              </div>
-
-            ))
-        }
-
-        {/* Project Features */}
-
-        <div
-          style={{
-            background: "#1e293b",
-            padding: "15px",
-            borderRadius: "10px",
-            marginTop: "25px"
-          }}
-        >
-          <div
-  style={{
-    background: "#1e293b",
-    padding: "15px",
-    borderRadius: "10px",
-    marginTop: "20px"
-  }}
->
-  <h3>🧠 AI Capabilities</h3>
-
-  <p>📄 PDF Understanding</p>
-  <p>🔎 Semantic Search</p>
-  <p>🤖 Gemini AI</p>
-  <p>📚 Context Retrieval</p>
-  <p>🛡 Self-Healing Validation</p>
-  <p>⚡ Fast Responses</p>
-</div>
-<button
-  onClick={() =>
-    alert(
-`Self-Healing RAG v2.0
-
-Developer:
-Harshitha Nadigatla
-
-Frontend:
-React
-
-Backend:
-FastAPI
-
-Vector DB:
-ChromaDB
-
-LLM:
-Gemini AI
-
-Features:
-• Multi-PDF Support
-• Semantic Search
-• Self-Healing Workflow
-• Confidence Score
-• Critic Verification`
-    )
-  }
-  style={{
-    marginTop: "20px",
-    width: "100%",
-    padding: "10px",
-    borderRadius: "8px",
-    background: "#475569",
-    color: "white",
-    border: "none",
-    cursor: "pointer"
-  }}
->
-  ℹ About Project
-</button>
-          <h3>✨ Features</h3>
-
-          <p>✅ Multi PDF Upload</p>
-
-          <p>✅ AI Question Answering</p>
-
-          <p>✅ Self-Healing Workflow</p>
-
-          <p>✅ Confidence Score</p>
-
-          <p>✅ Critic Verification</p>
-
-          <p>✅ ChromaDB Retrieval</p>
-
-        </div>
-
-        {/* Project Information */}
-
-        <div
-          style={{
-            background: "#0f172a",
-            padding: "15px",
-            borderRadius: "10px",
-            marginTop: "20px",
-            textAlign: "center"
-          }}
-        >
-
-          <h3>👩‍💻 Project Information</h3>
-
-          <p
-            style={{
-              color: "#94a3b8",
-              lineHeight: "1.8"
-            }}
-          >
-            <strong>Developer</strong>
-
-            <br />
-
-            Harshitha Nadigatla
-
-            <br /><br />
-
-            <strong>Course</strong>
-
-            <br />
-
-            B.Tech CSE
-
-            <br /><br />
-
-            <strong>Version</strong>
-
-            <br />
-
-            Self-Healing RAG v2.0
-
-          </p>
-
-        </div>
-
-      </div>
-
-      {/* Footer */}
-
-      <div
-        style={{
-          marginTop: "20px"
-        }}
-      >
-
-        <hr
-          style={{
-            borderColor: "#334155"
-          }}
+          onClick={onClose}
+          className="fixed inset-0 z-20 bg-black/50 md:hidden"
+          aria-hidden="true"
         />
+      )}
 
-        <div
-          style={{
-            background: "#1e293b",
-            padding: "15px",
-            borderRadius: "10px",
-            marginTop: "20px"
-          }}
-        >
-
-          <h3>🤖 Gemini AI</h3>
-
-          <p
-            style={{
-              color: "#94a3b8",
-              lineHeight: "1.8"
-            }}
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 flex w-72 flex-col border-r border-line bg-surface transition-all duration-200 md:static ${
+          open ? "translate-x-0 md:ml-0" : "-translate-x-full md:-ml-72"
+        }`}
+      >
+        {/* Brand */}
+        <div className="flex items-center justify-between px-4 py-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neon text-sm font-bold text-black">
+              S
+            </div>
+            <div className="leading-tight">
+              <p className="text-sm font-semibold">Self-Healing RAG</p>
+              <p className="text-xs text-muted">Document assistant</p>
+            </div>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Collapse sidebar"
+            className="rounded-lg p-1.5 text-muted transition hover:bg-surface-2 hover:text-ink"
           >
-            Self-Healing RAG v2.0
-
-            <br />
-
-            Gemini AI
-
-            <br />
-
-            ChromaDB
-
-            <br />
-
-            FastAPI
-
-            <br />
-
-            React
-          </p>
-
+            <PanelLeftClose size={18} />
+          </button>
         </div>
 
-      </div>
+        <div className="px-3">
+          <button
+            onClick={onNewChat}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-cobalt px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-cobalt-dark"
+          >
+            <Plus size={16} /> New chat
+          </button>
+        </div>
 
-    </div>
+        <div className="mt-5 flex-1 space-y-6 overflow-y-auto px-3 pb-4">
+          {/* Documents */}
+          <section>
+            <h3 className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-muted">
+              Documents ({pdfs.length})
+            </h3>
+            {pdfs.length === 0 && (
+              <p className="px-3 text-sm text-muted">No PDFs uploaded yet.</p>
+            )}
+            {pdfs.map((p) => (
+              <Item
+                key={p.id}
+                active={p.id === activePdfId}
+                onClick={() => onSelectPdf(p.id)}
+                icon={<FileText size={16} />}
+                label={p.name}
+              />
+            ))}
+          </section>
+
+          {/* History */}
+          <section>
+            <h3 className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-muted">
+              History
+            </h3>
+            {chats.map((c) => (
+              <Item
+                key={c.id}
+                active={c.id === activeChatId}
+                onClick={() => onSelectChat(c.id)}
+                icon={<MessageSquare size={16} />}
+                label={c.title}
+              />
+            ))}
+          </section>
+        </div>
+
+        <div className="border-t border-line px-3 py-3">
+          {user && (
+            <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cobalt text-xs font-bold uppercase text-white">
+                {user.email?.[0] ?? "?"}
+              </div>
+              <div className="min-w-0 flex-1 leading-tight">
+                <p className="truncate text-sm font-medium" title={user.email}>
+                  {user.email}
+                </p>
+                <p className="text-xs text-muted">Signed in</p>
+              </div>
+              <button
+                onClick={onLogout}
+                aria-label="Sign out"
+                title="Sign out"
+                className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-ink"
+              >
+                <LogOut size={16} />
+              </button>
+            </div>
+          )}
+          <p className="mt-2 px-2 text-xs text-muted">
+            Developed by Harshitha Nadigatla
+          </p>
+        </div>
+      </aside>
+    </>
   );
 }
 
-export default Sidebar;
+function Item({ active, onClick, icon, label }) {
+  return (
+    <button
+      onClick={onClick}
+      className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition ${
+        active
+          ? "bg-surface-2 text-ink"
+          : "text-muted hover:bg-surface-2 hover:text-ink"
+      }`}
+    >
+      <span
+        className={`h-4 w-0.5 shrink-0 rounded-full ${
+          active ? "bg-cobalt dark:bg-neon" : "bg-transparent"
+        }`}
+      />
+      <span className="shrink-0">{icon}</span>
+      <span className="truncate">{label}</span>
+    </button>
+  );
+}

@@ -1,0 +1,31 @@
+[
+  {"id": 1,  "type": "answerable", "doc": "SQL", "question": "What does DDL stand for?", "expect_any": ["data definition language"]},
+  {"id": 2,  "type": "answerable", "doc": "SQL", "question": "What does DML stand for?", "expect_any": ["data manipulation language"]},
+  {"id": 3,  "type": "answerable", "doc": "SQL", "question": "What does DCL stand for?", "expect_any": ["data control language"]},
+  {"id": 4,  "type": "answerable", "doc": "SQL", "question": "What does TCL stand for?", "expect_any": ["transaction control language"]},
+  {"id": 5,  "type": "answerable", "doc": "SQL", "question": "Which command permanently saves all changes made in the current transaction?", "expect_any": ["commit"]},
+  {"id": 6,  "type": "answerable", "doc": "SQL", "question": "Which command undoes changes made in the current transaction?", "expect_any": ["rollback"]},
+  {"id": 7,  "type": "answerable", "doc": "SQL", "question": "Which command gives privileges to a user?", "expect_any": ["grant"]},
+  {"id": 8,  "type": "answerable", "doc": "SQL", "question": "Which command takes privileges away from a user?", "expect_any": ["revoke"]},
+  {"id": 9,  "type": "answerable", "doc": "SQL", "question": "Which command is used to create a new table?", "expect_any": ["create"]},
+  {"id": 10, "type": "answerable", "doc": "SQL", "question": "Which command removes a table completely?", "expect_any": ["drop"]},
+  {"id": 11, "type": "answerable", "doc": "SQL", "question": "Which command adds new rows to a table?", "expect_any": ["insert"]},
+  
+  {"id": 13, "type": "answerable", "doc": "SQL", "question": "What is the purpose of SAVEPOINT?", "expect_any": ["rollback", "point"]},
+  {"id": 14, "type": "answerable", "doc": "SQL", "question": "Which command is used to retrieve data from a table?", "expect_any": ["select"]},
+
+  {"id": 15, "type": "answerable", "doc": "DTN", "question": "What kinds of environments is a delay-tolerant network designed for?", "expect_any": ["extreme", "space", "disrupt", "latency"]},
+  {"id": 16, "type": "answerable", "doc": "DTN", "question": "What problems affect networks in extreme conditions like space communications?", "expect_any": ["disrupt", "error", "latency", "delay"]},
+  
+  {"id": 19, "type": "answerable", "doc": "DTN", "question": "How does store-and-forward work in DTN?", "expect_any": ["store"]},
+  {"id": 20, "type": "answerable", "doc": "DTN", "question": "How long can delays be in networks that DTN handles?", "expect_any": ["hours", "days"]},
+
+  {"id": 21, "type": "unanswerable", "doc": "none", "question": "Who invented SQL?"},
+  {"id": 22, "type": "unanswerable", "doc": "none", "question": "What is the capital of France?"},
+  {"id": 23, "type": "unanswerable", "doc": "none", "question": "Who is the CEO of Oracle?"},
+  {"id": 24, "type": "unanswerable", "doc": "none", "question": "What is the price of MySQL Enterprise Edition?"},
+  {"id": 25, "type": "unanswerable", "doc": "none", "question": "In which year was PostgreSQL first released?"},
+  {"id": 26, "type": "unanswerable", "doc": "none", "question": "How do I train a neural network with PyTorch?"},
+  {"id": 27, "type": "unanswerable", "doc": "none", "question": "What does the document say about Python decorators?"},
+  {"id": 28, "type": "unanswerable", "doc": "none", "question": "Explain how Kubernetes pods are scheduled."}
+]

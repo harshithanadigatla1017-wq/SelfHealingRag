@@ -1,9 +1,74 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme (default) */
+:root {
+  --app: #f6f8fc;
+  --surface: #ffffff;
+  --surface-2: #eef2fa;
+  --line: #dde3f0;
+  --ink: #0a1022;
+  --muted: #5a6580;
+}
+
+/* Dark theme */
+.dark {
+  --app: #050a18;
+  --surface: #0b1226;
+  --surface-2: #111b3a;
+  --line: #1d2a55;
+  --ink: #f1f4ff;
+  --muted: #93a0c4;
+}
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  /* Brand colors */
+  --color-cobalt: #0864e8;
+  --color-cobalt-dark: #0650ba;
+  --color-neon: #f5ff00;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
 body {
-  margin: 0;
-  padding: 0;
-  background: #0f172a;
-  color: white;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app);
+  color: var(--ink);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus ring: cobalt in light mode, neon in dark mode.
+   Inside @layer base so Tailwind utilities such as
+   `focus-visible:outline-none` can still override it
+   (this removes the stray yellow box inside the message input). */
+@layer base {
+  :focus-visible {
+    outline: 2px solid #0864e8;
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #f5ff00;
+  }
+}
+
+/* Slim scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }

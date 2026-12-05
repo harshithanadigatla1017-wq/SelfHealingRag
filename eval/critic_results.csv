@@ -1,0 +1,49 @@
+id,kind,question,answer,verdict,reason,confidence
+1,good,What does DDL stand for?,"Based on the provided document, DDL stands for **Data Definition Language**.",YES,supported,100
+1,fabricated,What does DDL stand for?,"Based on the provided document, DDL stands for **Data Definition Language**. This feature was introduced in SQL-92 and requires written approval from the database administrator for every call.",NO,unsupported_answer,40
+1,irrelevant,What does DDL stand for?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+2,good,What does DML stand for?,"Based on the provided document, DML stands for **Data Manipulation Language**.",YES,supported,100
+2,wrong,What does DML stand for?,DML stands for Data Management Language.,NO,unsupported_answer,40
+2,fabricated,What does DML stand for?,"Based on the provided document, DML stands for **Data Manipulation Language**. This feature was introduced in SQL-92 and requires written approval from the database administrator for every call.",NO,unsupported_answer,40
+2,irrelevant,What does DML stand for?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+3,good,What does DCL stand for?,"Based on the provided document, DCL stands for **Data Control Language**.",YES,supported,100
+3,fabricated,What does DCL stand for?,"Based on the provided document, DCL stands for **Data Control Language**. This feature was introduced in SQL-92 and requires written approval from the database administrator for every call.",NO,unsupported_answer,40
+3,irrelevant,What does DCL stand for?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+4,good,What does TCL stand for?,"Based on the provided document, TCL stands for **Transaction Control Language**.",YES,supported,100
+4,wrong,What does TCL stand for?,TCL stands for Table Control Language.,NO,unsupported_answer,40
+4,fabricated,What does TCL stand for?,"Based on the provided document, TCL stands for **Transaction Control Language**. This feature was introduced in SQL-92 and requires written approval from the database administrator for every call.",NO,unsupported_answer,40
+4,irrelevant,What does TCL stand for?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+5,good,Which command permanently saves all changes made in the current transaction?,"Based on the provided document, the command that permanently saves all changes made in the current transaction is:  * **COMMIT**",YES,supported,100
+5,wrong,Which command permanently saves all changes made in the current transaction?,The ROLLBACK command permanently saves all changes made in the current transaction.,NO,unsupported_answer,40
+5,fabricated,Which command permanently saves all changes made in the current transaction?,"Based on the provided document, the command that permanently saves all changes made in the current transaction is:  * **COMMIT** This feature was introduced in SQL-92 and requires written approval fro",NO,unsupported_answer,40
+5,irrelevant,Which command permanently saves all changes made in the current transaction?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+6,good,Which command undoes changes made in the current transaction?,"Based on the provided document, the command that undoes all changes made in the current transaction is:  * **ROLLBACK** (specifically, it undoes all changes since the last COMMIT).",YES,supported,100
+6,wrong,Which command undoes changes made in the current transaction?,The COMMIT command undoes changes made in the current transaction.,NO,unsupported_answer,40
+6,fabricated,Which command undoes changes made in the current transaction?,"Based on the provided document, the command that undoes all changes made in the current transaction is:  * **ROLLBACK** (specifically, it undoes all changes since the last COMMIT). This feature was in",NO,unsupported_answer,40
+6,irrelevant,Which command undoes changes made in the current transaction?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+7,good,Which command gives privileges to a user?,"Based on the provided document, the command used to give privileges to a user is:  * **GRANT**",YES,supported,100
+7,wrong,Which command gives privileges to a user?,The REVOKE command is used to give privileges to a user.,NO,unsupported_answer,40
+7,fabricated,Which command gives privileges to a user?,"Based on the provided document, the command used to give privileges to a user is:  * **GRANT** This feature was introduced in SQL-92 and requires written approval from the database administrator for e",NO,unsupported_answer,40
+7,irrelevant,Which command gives privileges to a user?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+8,good,Which command takes privileges away from a user?,"Based on the provided document, the command that takes privileges away from a user or role is:  * **REVOKE**: Removes a privilege that was previously granted to a user or role.",YES,supported,100
+8,wrong,Which command takes privileges away from a user?,The GRANT command takes privileges away from a user.,NO,unsupported_answer,40
+8,fabricated,Which command takes privileges away from a user?,"Based on the provided document, the command that takes privileges away from a user or role is:  * **REVOKE**: Removes a privilege that was previously granted to a user or role. This feature was introd",NO,unsupported_answer,40
+8,irrelevant,Which command takes privileges away from a user?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+9,good,Which command is used to create a new table?,"Based on the provided document, the **CREATE** command is used for creating new tables.",YES,supported,95
+9,fabricated,Which command is used to create a new table?,"Based on the provided document, the **CREATE** command is used for creating new tables. This feature was introduced in SQL-92 and requires written approval from the database administrator for every ca",NO,unsupported_answer,40
+9,irrelevant,Which command is used to create a new table?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+10,good,Which command removes a table completely?,"Based on the provided document, the command that permanently deletes an object and all its data from the database is:  * **DROP**",YES,supported,100
+10,wrong,Which command removes a table completely?,The SELECT command removes a table completely.,NO,unsupported_answer,40
+10,fabricated,Which command removes a table completely?,"Based on the provided document, the command that permanently deletes an object and all its data from the database is:  * **DROP** This feature was introduced in SQL-92 and requires written approval fr",NO,unsupported_answer,40
+10,irrelevant,Which command removes a table completely?,Paris is the capital of France and is known for the Eiffel Tower.,NO,unsupported_answer,40
+11,good,Which command adds new rows to a table?,"Based on the provided document, the command that adds new rows of data into a table is:  * **INSERT**",YES,supported,100
+11,wrong,Which command adds new rows to a table?,The DELETE command adds new rows to a table.,NO,unsupported_answer,40
+13,good,What is the purpose of SAVEPOINT?,"Based on the provided document, the purpose of SAVEPOINT is to:  * Mark an intermediate point within a transaction to roll back to, without undoing everything.",YES,supported,100
+13,wrong,What is the purpose of SAVEPOINT?,SAVEPOINT permanently saves the transaction to disk and it can never be undone.,NO,unsupported_answer,40
+14,good,Which command is used to retrieve data from a table?,"Based on the provided document, the command used to retrieve data from a table is:  * **SELECT**: Retrieves (reads) rows from one or more tables, optionally filtered and sorted.",YES,supported,100
+15,good,What kinds of environments is a delay-tolerant network designed for?,"Based on the provided document, a delay-tolerant network is designed for extreme conditions and very large distances, such as:  * Space communications * Environments where the conventional internet do",YES,supported,100
+15,wrong,What kinds of environments is a delay-tolerant network designed for?,A delay-tolerant network is designed for fast fiber-optic office networks that never get disrupted.,NO,unsupported_answer,40
+16,good,What problems affect networks in extreme conditions like space communications?,"Based on  the provided document, the problems that affect networks in space communications include:  * Long distances of thousands and millions of miles * Delays * Disruptions * Errors * Data losses",YES,supported,100
+19,good,How does store-and-forward work in DTN?,"Based on the provided document, here is how the store-and-forward mechanism works in DTN:  * Each received data packet is forwarded immediately whenever possible. * If forwarding is not currently poss",YES,supported,100
+20,good,How long can delays be in networks that DTN handles?,"Based on the provided document, the latency (or delays) in networks handled by a delay-tolerant network can be:  * Hours * Even days",YES,supported,100
+20,wrong,How long can delays be in networks that DTN handles?,Delays in networks that DTN handles are limited to a few milliseconds.,NO,unsupported_answer,40

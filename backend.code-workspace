@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "backend"
+		},
+		{
+			"path": "frontend"
+		},
+		{
+			"path": "screenshots"
+		},
+		{
+			"path": "venv"
+		}
+	]
+}

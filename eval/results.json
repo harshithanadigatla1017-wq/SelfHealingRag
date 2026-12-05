@@ -1,0 +1,29 @@
+{
+  "plain": {
+    "accuracy": "100%",
+    "false_refusals": "0%",
+    "hallucination": "0%",
+    "correct_refusal": "100%",
+    "avg_latency": "3.5s",
+    "avg_attempts": "1.00",
+    "errors": 0
+  },
+  "critic": {
+    "accuracy": "94%",
+    "false_refusals": "0%",
+    "hallucination": "0%",
+    "correct_refusal": "100%",
+    "avg_latency": "2.3s",
+    "avg_attempts": "1.00",
+    "errors": 0
+  },
+  "full": {
+    "accuracy": "100%",
+    "false_refusals": "0%",
+    "hallucination": "0%",
+    "correct_refusal": "100%",
+    "avg_latency": "4.8s",
+    "avg_attempts": "1.64",
+    "errors": 0
+  }
+}
