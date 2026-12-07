@@ -140,7 +140,7 @@ The test account must have the two evaluation PDFs uploaded. See `eval/README_EV
 - **Isolation in the data layer.** Ownership is stored with each chunk and enforced in one filter function that every query goes through, instead of being checked in each route.
 - **ONNX embeddings instead of PyTorch.** The same model through fastembed uses far less memory and gives a much smaller Docker image, which makes small free servers possible.
 - **ChromaDB.** It persists to disk and needs no separate server.
-- **Chunking.** [FILL: chunk size and overlap, and why]
+-- **Chunking.** Text is split with LangChain's `RecursiveCharacterTextSplitter` into chunks of 500 characters with a 100-character overlap. The splitter prefers to cut at paragraph, line and sentence boundaries before cutting inside a sentence. Small chunks keep each retrieved passage focused on one idea, and the overlap makes it less likely that a definition is cut in half at a chunk boundary. With 3 chunks retrieved per question, the model sees roughly 1,500 characters of context. These values were chosen as reasonable defaults and were not tuned: I did not compare other chunk sizes against the evaluation set.
 - **Retrieval.** The 3 closest chunks per query.
 - **Confidence score.** The score is the critic model's self-reported confidence (0 to 100), and it is set to 0 on refusals. It is not calibrated against real accuracy.
 
