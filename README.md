@@ -4,8 +4,10 @@
 
 Ask questions about your PDFs and get answers that are checked against the source text before you see them. When an answer is not supported, the system rewrites its search query and tries again. When nothing holds up, it says so instead of guessing.
 
-**Live demo:** [FILL: live link after deployment]
+**Live demo:** https://dapper-toffee-91c184.netlify.app
 
+Demo account: test@gmail.com / test@123
+The first request after a quiet period can take up to a minute, because the free server sleeps.
 Demo data is not permanent on the free hosting tier: accounts and uploaded PDFs reset when the server restarts.
 
 ![Landing page](screenshots/landing.png)
