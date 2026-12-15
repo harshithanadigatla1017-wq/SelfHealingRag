@@ -4,7 +4,7 @@ account's documents.
 """
 import pytest
 
-from services import vector_store
+from services import db, vector_store
 from services.retriever import retrieve
 
 
@@ -85,12 +85,15 @@ def test_retrieve_without_a_user_fails_closed():
         vector_store.owner_filter(None)
 
 
+@pytest.mark.skipif(
+    db.USE_POSTGRES, reason="ownerless chunks only exist in the old Chroma store"
+)
 def test_old_chunks_without_an_owner_are_invisible(client, signup):
     a = signup("a@example.com")
     vector_store.collection.add(
         ids=["legacy"],
         documents=["legacy text"],
-        embeddings=[[0.1] * 8],
+        embeddings=[[0.1] * 384],
         metadatas=[{"filename": "old.pdf", "chunk": 0}],
     )
     assert my_files(client, a) == set()

@@ -1,5 +1,5 @@
 from services.embeddings import model
-from services.vector_store import collection, owner_filter
+from services.vector_store import search_chunks
 
 
 def retrieve(
@@ -9,7 +9,7 @@ def retrieve(
     n_results: int = 3
 ):
     """
-    Retrieve relevant chunks from ChromaDB for ONE user.
+    Retrieve relevant chunks for ONE user.
 
     If filename is provided, search only that PDF (of that user).
     Otherwise search all of that user's PDFs.
@@ -23,14 +23,7 @@ def retrieve(
 
     query_embedding = model.encode(query).tolist()
 
-    results = collection.query(
-        query_embeddings=[query_embedding],
-        n_results=n_results,
-        where=owner_filter(user_id, filename)
-    )
-
-    documents_by_query = results.get("documents") or [[]]
-    documents = documents_by_query[0]
+    documents = search_chunks(query_embedding, user_id, filename, n_results)
 
     # Remove duplicate chunks while preserving retrieval order
     return list(dict.fromkeys(documents))
