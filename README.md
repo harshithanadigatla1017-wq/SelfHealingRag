@@ -6,9 +6,9 @@ Ask questions about your PDFs and get answers that are checked against the sourc
 
 **Live demo:** https://dapper-toffee-91c184.netlify.app
 
-Demo account: test@gmail.com / test@123
-The first request after a quiet period can take up to a minute, because the free server sleeps.
-Demo data is not permanent on the free hosting tier: accounts and uploaded PDFs reset when the server restarts.
+You can create your own account, or use the demo account: `test@gmail.com` / `test@123`. Please do not upload private documents.
+
+Accounts and documents are stored in Postgres, so they persist across restarts. The free server sleeps when idle, so the first request after a quiet period can take up to a minute.
 
 ![Landing page](screenshots/landing.png)
 ![Sign in](screenshots/signin.png)
@@ -23,13 +23,13 @@ Measured on a 25-question test set (17 in-document, 8 out-of-scope) over two PDF
 - In-document questions answered correctly: 17 of 17
 - Out-of-scope questions correctly refused: 8 of 8
 - Corrupted answers rejected by the critic: 31 of 31 (wrong, fabricated, off-topic), with 17 of 17 correct answers approved
-- Automated tests: 28 (authentication, per-user document isolation, the retry loop), run on every push by GitHub Actions
+- Automated tests: 28 (authentication, per-user document isolation, the retry loop), run on every push by GitHub Actions against both SQLite/ChromaDB and a real Postgres with pgvector
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    Q[Question] --> R[Retrieve this user's chunks from ChromaDB]
+    Q[Question] --> R[Retrieve this user's chunks from the vector store]
     R --> G[Generate answer with Gemini]
     G --> C{Critic: is every claim supported by the chunks?}
     C -- yes --> F[Return answer, confidence, sources]
@@ -38,7 +38,7 @@ flowchart TD
     C -- no, retries used up --> X[Refuse: not enough information]
 ```
 
-1. **Ingest.** PDFs are parsed with PyMuPDF, split into chunks, embedded, and stored in ChromaDB, tagged with the owner's user id.
+1. **Ingest.** PDFs are parsed with PyMuPDF, split into chunks, embedded, and stored with the owner's user id (pgvector on Postgres in production, ChromaDB for local development).
 2. **Retrieve and generate.** The closest chunks from the signed-in user's own documents are passed to Gemini, which is instructed to answer only from them.
 3. **Critique.** A second Gemini call checks the answer against the same chunks and returns a verdict, a reason, and a confidence score.
 4. **Heal.** If the verdict is negative, the query is rewritten and the loop runs again, up to 2 retries. If it still fails, the system returns an explicit refusal.
@@ -70,10 +70,12 @@ The workflow is implemented as a LangGraph state machine (`backend/services/work
 | Backend | FastAPI, Uvicorn, LangGraph |
 | LLM | Google Gemini (gemini-2.5-flash) |
 | Embeddings | all-MiniLM-L6-v2 (384 dimensions) through fastembed (ONNX, no PyTorch) |
-| Vector store | ChromaDB (persistent) |
-| Auth and users | bcrypt, PyJWT, SQLite |
+| Vector store | pgvector on Postgres in production, ChromaDB for local development |
+| Auth and users | bcrypt, PyJWT, Postgres in production (SQLite locally) |
 | PDF parsing | PyMuPDF |
+| Database hosting | Neon (serverless Postgres) |
 | Testing and delivery | pytest, Docker, docker-compose, GitHub Actions |
+| Deployment | Render (backend), Netlify (frontend) |
 
 ## Evaluation
 
@@ -137,10 +139,11 @@ The test account must have the two evaluation PDFs uploaded. See `eval/README_EV
 - **Refusal is a feature.** If the critic cannot confirm an answer after retries, the system says it does not have enough information.
 - **Fail closed, but report failures honestly.** If the critic call fails, the answer is not approved, and the response carries a `critic_error` status instead of a normal rejection.
 - **Retry on API errors.** Gemini calls are retried with backoff, and temperature is set to 0 so results are repeatable.
-- **Isolation in the data layer.** Ownership is stored with each chunk and enforced in one filter function that every query goes through, instead of being checked in each route.
+- **Isolation in the data layer.** Ownership is stored with each chunk and enforced in one place that every query goes through (a filter in ChromaDB, a `WHERE user_id` clause in Postgres), instead of being checked in each route.
+- **Persistence by configuration.** Setting `DATABASE_URL` moves accounts and chunks to Postgres with pgvector, so they survive restarts on a free host. Without it, the app uses local files. The same test suite runs against both.
 - **ONNX embeddings instead of PyTorch.** The same model through fastembed uses far less memory and gives a much smaller Docker image, which makes small free servers possible.
-- **ChromaDB.** It persists to disk and needs no separate server.
--- **Chunking.** Text is split with LangChain's `RecursiveCharacterTextSplitter` into chunks of 500 characters with a 100-character overlap. The splitter prefers to cut at paragraph, line and sentence boundaries before cutting inside a sentence. Small chunks keep each retrieved passage focused on one idea, and the overlap makes it less likely that a definition is cut in half at a chunk boundary. With 3 chunks retrieved per question, the model sees roughly 1,500 characters of context. These values were chosen as reasonable defaults and were not tuned: I did not compare other chunk sizes against the evaluation set.
+- **Local storage.** SQLite and ChromaDB need no server, which keeps local development simple.
+- **Chunking.** Text is split with LangChain's `RecursiveCharacterTextSplitter` into chunks of 500 characters with a 100-character overlap. The splitter prefers to cut at paragraph, line and sentence boundaries before cutting inside a sentence. Small chunks keep each retrieved passage focused on one idea, and the overlap makes it less likely that a definition is cut in half at a chunk boundary. With 3 chunks retrieved per question, the model sees roughly 1,500 characters of context. These values were chosen as reasonable defaults and were not tuned: I did not compare other chunk sizes against the evaluation set.
 - **Retrieval.** The 3 closest chunks per query.
 - **Confidence score.** The score is the critic model's self-reported confidence (0 to 100), and it is set to 0 on refusals. It is not calibrated against real accuracy.
 
@@ -204,6 +207,7 @@ The backend reads these environment variables:
 | `GEMINI_API_KEY` | Gemini access (required) | none |
 | `JWT_SECRET` | Signs sign-in tokens. Set a long random string. | random on every start, so everyone is signed out after a restart |
 | `CORS_ORIGINS` | Comma-separated frontend URLs allowed to call the API | local Vite ports |
+| `DATABASE_URL` | Postgres connection string (the database needs the pgvector extension). When set, accounts and documents are stored in Postgres. | not set: local SQLite and ChromaDB files |
 | `DATA_DIR` | Folder for the user database, vector database and uploads | the backend folder |
 
 Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Never commit real keys. The `.env` file is git-ignored, and `.env.example` shows the format.
@@ -229,7 +233,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Set `GEMINI_API_KEY` and `JWT_SECRET` (for example in `backend/.env`, or with `set` on Windows or `export` on macOS and Linux), then:
+Set `GEMINI_API_KEY` and `JWT_SECRET`, and optionally `DATABASE_URL` (for example in `backend/.env`, or with `set` on Windows or `export` on macOS and Linux), then:
 
 ```bash
 uvicorn app:app
@@ -255,7 +259,7 @@ Copy `.env.example` to `.env`, fill in the two values, then:
 docker compose up --build
 ```
 
-The app is at `http://localhost:8080` and the API at `http://localhost:8001`. Accounts, vectors and uploads are kept in a Docker volume.
+The app is at `http://localhost:8080` and the API at `http://localhost:8001`. The compose file also starts a Postgres container with pgvector, and accounts and documents are kept in a Docker volume.
 
 ### Run the tests
 
@@ -265,7 +269,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests use a temporary database and fake embeddings, and never call Gemini, so they run offline in a few seconds.
+The tests use a temporary database and fake embeddings, and never call Gemini, so they run offline in a few seconds. To run them against Postgres as well, point `TEST_DATABASE_URL` at an empty test database that has the pgvector extension (the tests wipe its tables).
 
 ## Project structure
 
@@ -279,7 +283,7 @@ SelfHealingRag/
 │   ├── Dockerfile
 │   ├── requirements.txt
 │   ├── requirements-dev.txt
-│   ├── migrate_assign_owner.py    one-time helper for old, ownerless documents
+│   ├── migrate_assign_owner.py    one-time helper for old, ownerless ChromaDB documents
 │   ├── routers/
 │   │   ├── auth.py
 │   │   ├── upload.py
@@ -287,6 +291,8 @@ SelfHealingRag/
 │   ├── services/
 │   │   ├── security.py
 │   │   ├── users.py
+│   │   ├── db.py              Postgres connection and schema
+│   │   ├── pg_store.py        pgvector storage and search
 │   │   ├── pdf_loader.py
 │   │   ├── chunker.py
 │   │   ├── embeddings.py
@@ -314,7 +320,9 @@ SelfHealingRag/
 ## Known limitations and roadmap
 
 - The sign-in token is kept in the browser's local storage, and the sign-in lockout is held in memory, so it resets when the server restarts. A production version would use httpOnly cookies and a shared store.
-- The free hosting tier has no persistent disk, so demo accounts and PDFs reset on restart.
+- The free servers sleep when idle (Render and Neon), so the first request after a quiet period is slow. Data is not lost.
+- Uploaded PDF files are not kept in the cloud: only their extracted text chunks are stored in Postgres. The original files live on the server's temporary disk.
+- The pgvector search is exact (no index), which is fine for a small number of chunks per user. Larger scale would need an approximate index.
 - Scanned PDFs are not supported yet. OCR is the next step.
 - The confidence score is not calibrated. Calibrating it against real accuracy is planned.
 - The evaluation set is small. Harder sets, including on-topic questions the document does not answer, are planned.
